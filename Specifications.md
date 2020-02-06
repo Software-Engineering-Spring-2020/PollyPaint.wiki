@@ -1,3 +1,5 @@
+This page is a copy of [this Canvas page](https://ncf.instructure.com/courses/4720/assignments/20420) that includes links to places the corresponding features are mentioned or documented.
+
 1. I want to be able to change the color of a pixel on the screen, so that I can make really precise artwork. (1 points)
 2. I want to be able to draw straight lines so that I can make precise artwork without needing steady hands.  (2 points)
 3. I want to be able to specify lines numerically, so that I don’t have to guess how far apart things should be. (2 points)

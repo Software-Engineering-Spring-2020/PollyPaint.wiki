@@ -4,7 +4,10 @@ This functional specification documents our software from the user's perspective
 
 > Important information like open issues will be marked in blockquotes like this one.
 
-### Table of Contents
+## Overview
+Polly is an art application that allows users to create artwork and technical drawings using basic shapes.
+
+## Table of Contents
 
 * [Nongoals](https://github.com/Software-Engineering-Spring-2020/NewCollegePaint/wiki/Nongoals): things we do *not* want to do for this project (*not started*)
 * [Screens and UI](https://github.com/Software-Engineering-Spring-2020/NewCollegePaint/wiki/Screens-and-UI): descriptions and images of the UI (*in-progress*)

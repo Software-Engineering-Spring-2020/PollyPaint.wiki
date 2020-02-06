@@ -16,3 +16,11 @@ This page is a copy of [this Canvas page](https://ncf.instructure.com/courses/47
 14. I want to be able to zoom in and out, and pan around the canvas, so that I can easily see the parts of my drawing that are most important. (5 points)
 15. I want to be able to draw text on the screen, and have it move, scale, rotate, or change color, just like other shapes, so that I can annotate my drawings. (8 points)
 16. I want to be able to run spellcheck on the text that I’ve written, so that I don’t look stupid when I hand my designs to someone else. (8 points)
+
+## Later additions
+### 02-06-20
+17. I want to be able to import most standard image formats (png, jpg, svg, pdf) into my drawings, and move them around or rescale them just like any other item, so that I can reuse old drawings from other programs. (13 points)
+18. I want to be able to add annotations and comments to the drawing that don’t show up unless “comments mode” is turned on, so that I can record my thoughts with the drawing but not have to see them while I’m working. (13 points)
+19. I want to be able to print my drawings so that I can give a hardcopy for my wall. (5 points)
+20. I want to be able to use all of the features through buttons, so that I don’t have to use menus. I don’t like drop down menus at all. (2 points)
+21. I want to be able to use  my Mac computer so that I don’t have to bring. I don’t have a windows computer, and don’t care if it works on Windows at all but my nephew SteveR and neighbor Loki have windows machines (5 points).

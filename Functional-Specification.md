@@ -5,7 +5,7 @@ This functional specification documents our software from the user's perspective
 > Important information like open issues will be marked in blockquotes like this one.
 
 ## Overview
-Polly is an art application that allows users to create artwork and technical drawings using basic shapes.
+Polly Paint is an art application that allows users to create artwork and technical drawings using basic shapes.
 
 ## Table of Contents
 

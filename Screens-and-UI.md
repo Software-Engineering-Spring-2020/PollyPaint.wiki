@@ -46,6 +46,7 @@ The blue circle is an object on the drawing canvas, a shape that a user has crea
 
 ## Home with Grid
 ![Home with Grid](https://raw.githubusercontent.com/Software-Engineering-Spring-2020/NewCollegePaint/gh-pages/Functional%20Specification/Mockups/Home%20with%20Grid.svg?sanitize=true)
+> Poor Documentation: Grids are very difficult to create using [Pencil](https://pencil.evolus.vn/Downloads.html). Each grid box should be exactly X by X units.
 
 ## Home with Hamburger Dropdown
 ![Home with Hamburger Dropdown](https://raw.githubusercontent.com/Software-Engineering-Spring-2020/NewCollegePaint/gh-pages/Functional%20Specification/Mockups/Home%20with%20Hamburger%20Dropdown.svg?sanitize=true)

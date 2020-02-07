@@ -20,7 +20,7 @@ These are imaginary users.
 * He has poor vision.
 
 ## Gloria, who does not speak much English
-Gloria would prefer to use buttons and labels based on shape and color than words.
+She wants a localization for Italian or French, languages she speaks. Alternatively, she wants to use buttons and labels based on shape and color rather than words.
 
 ## George, who does not work with technology
 George is not familiar with common UIs elements, as he does not have much experience using technology. He might not be familiar with common interface items, like the "hamburger" menu icon.

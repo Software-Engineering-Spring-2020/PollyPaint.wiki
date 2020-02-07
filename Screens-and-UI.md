@@ -1,4 +1,4 @@
-> Incomplete Documentation: This document is not finished and only includes a description of the [Home screen](#home) so far.
+> Incomplete documentation: This document is not finished and only includes a description of the [Home screen](#home) so far.
 
 > All graphics are SVGs. If you open the image in a new tab, you can zoom without rasterization, select text, etc. Where possible, I've used Unicode icons instead of custom images.
 

@@ -9,7 +9,7 @@ Polly Paint is an art application that allows users to create artwork and techni
 
 ## Table of Contents
 
-* [Nongoals](./Nongoals): things we do *not* want to do for this project (*not started*)
+* [Nongoals](./Nongoals): things we do *not* want to do for this project
 * [Screens and UI](./Screens-and-UI): descriptions and images of the UI (*in-progress*)
-* [Scenarios](./Scenarios): imaginary tests based on stereotyped users (*because we have a list of requirements, this is not a top priority right now*) (*not started*)
+* [Scenarios](./Scenarios): imaginary tests based on stereotyped users (*because we have a list of requirements, this is not a top priority right now*)
 * [Glossary](./Glossary): words and terms defined for consistency (*in-progress*)

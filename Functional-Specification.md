@@ -9,7 +9,7 @@ Polly Paint is an art application that allows users to create artwork and techni
 
 ## Table of Contents
 
-* [Nongoals](https://github.com/Software-Engineering-Spring-2020/NewCollegePaint/wiki/Nongoals): things we do *not* want to do for this project (*not started*)
-* [Screens and UI](https://github.com/Software-Engineering-Spring-2020/NewCollegePaint/wiki/Screens-and-UI): descriptions and images of the UI (*in-progress*)
-* [Scenarios](https://github.com/Software-Engineering-Spring-2020/NewCollegePaint/wiki/Scenarios): imaginary tests based on stereotyped users (*because we have a list of requirements, this is not a top priority right now*) (*not started*)
-* [Glossary](https://github.com/Software-Engineering-Spring-2020/NewCollegePaint/wiki/Glossary): words and terms defined for consistency (*in-progress*)
+* [Nongoals](./Nongoals): things we do *not* want to do for this project (*not started*)
+* [Screens and UI](./Screens-and-UI): descriptions and images of the UI (*in-progress*)
+* [Scenarios](./Scenarios): imaginary tests based on stereotyped users (*because we have a list of requirements, this is not a top priority right now*) (*not started*)
+* [Glossary](./Glossary): words and terms defined for consistency (*in-progress*)

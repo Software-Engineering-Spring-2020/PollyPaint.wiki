@@ -19,30 +19,30 @@ Beneath this is Polly Paint's dynamic menu. This menu changes based on the condi
 
 > Open issue: What should default sizes and colors be?
 
-2. ✏️ A pencil icon that creates a single 1 unit by 1 unit black square object in the center of the drawing canvas and selects that object.
-3. ◼ A medium black square icon that creates a black square with side lengths 10 in the center of the drawing canvas and selects that object.
-4. ▲ A medium black triangle icon that creates a black triangle with side lengths 10 in the center of the drawing canvas and selects that object.
-5. ⬤ A medium black circle icon that creates a black circle with diameter 10 in the center of the drawing canvas and selects that object.
+2. ✏️ A pencil icon that creates a single 1 unit by 1 unit black square object in the center of the draw space and selects that object.
+3. ◼ A medium black square icon that creates a black square with side lengths 10 in the center of the draw space and selects that object.
+4. ▲ A medium black triangle icon that creates a black triangle with side lengths 10 in the center of the draw space and selects that object.
+5. ⬤ A medium black circle icon that creates a black circle with diameter 10 in the center of the draw space and selects that object.
 
 > Open issue: What happens when a user picks the star icon?
 
-6. ★ A medium black star icon that links to a screen (yet unmade) that allows users to specify the number of sides the polygon has. The sides of the created object will each have length 10. When the object is created, it will be in the center of the drawing canvas and selected.
+6. ★ A medium black star icon that links to a screen (yet unmade) that allows users to specify the number of sides the polygon has. The sides of the created object will each have length 10. When the object is created, it will be in the center of the draw space and selected.
 
 > Open issue: How should curves be created and edited?
 
-7. ～ A black squiggle icon that creates a basic Bézier curve of length 10 in the center of the drawing canvas and selects that object.
+7. ～ A black squiggle icon that creates a basic Bézier curve of length 10 in the center of the draw space and selects that object.
 
 > Incomplete Documentation: There is not yet a screen for editing text box objects.
 
-8. T A black capital T in 'Times New Roman' that creates a text box object in the center of the drawing canvas and selects that object.
+8. T A black capital T in 'Times New Roman' that creates a text box object in the center of the draw space and selects that object.
 
 9. A checkbox with the caption 'Display Grid'. When ticked, the box links to the [Home with Grid](https://github.com/Software-Engineering-Spring-2020/PollyPaint/wiki/Screens-and-UI#home-with-grid) screen.
 
-Beneath the dynamic menu is a grey space that contains the drawing canvas. The drawing canvas is a white rectangle. Users place and modify objects on the drawing canvas to create pictures.
+Beneath the dynamic menu is a grey space that contains the draw space. The draw space is a white rectangle. Users place and modify objects on the draw space to create pictures.
 
 > Open issue: What should happen when the user hovers over an object?
 
-The blue circle is an object on the drawing canvas, a shape that a user has created. If the user clicks an object, they are linked to the [Home with Single Object Selected screen](https://github.com/Software-Engineering-Spring-2020/PollyPaint/wiki/Screens-and-UI#home-with-single-object-selected).
+The blue circle is an object on the draw space, a shape that a user has created. If the user clicks an object, they are linked to the [Home with Single Object Selected screen](https://github.com/Software-Engineering-Spring-2020/PollyPaint/wiki/Screens-and-UI#home-with-single-object-selected).
 
 ## Home with Grid
 ![Home with Grid](https://raw.githubusercontent.com/Software-Engineering-Spring-2020/PollyPaint/gh-pages/Functional%20Specification/Mockups/Home%20with%20Grid.svg?sanitize=true)

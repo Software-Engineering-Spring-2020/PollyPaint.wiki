@@ -1,9 +1,76 @@
 # Backend
 
+Note that the x and y positions in the backend are different from the frontend.
+
+## PollyObject  
+public abstract class **PollyObject**  
+
+A PollyObject applies to most objects in PollyPaint that can be displayed, such as shapes, lines, and the DrawSpace  
+
+### PollyObject()  
+*Description*: A constructor that creates a new PollyObject object  
+*Parameters*: Float x (initial x position), float y (initial y position)  
+*Returns*: A PollyObject object  
+
+### setPosition()  
+*Description*: Sets the PollyObject's x and y coordinates    
+*Parameters*: float x (x position), float y (y position)  
+*Returns*: Void  
+
+### setRotation()
+*Description*: Sets the degrees the PollyObject is rotated  
+*Parameters*: float r (degrees to rotate object)  
+*Returns*: Void  
+
+### getPosition  
+*Description*: Returns x and y coordinates of the PollyObject, in that order  
+*Parameters*: None  
+*Returns*: float[]  
+
+### getRotation()
+*Description*: Returns number of degrees a PollyObject is rotated
+*Parameters*: None
+*Returns*: int
+
+### display()   
+*Description*: Displays a PollyObject on the canvas
+*Parameters*: float[] pos | The first float should be the x position, the second the y position  
+*Returns*: Void   
+
+## ColorfulObject
+public abstract class **ColorfulObject** extends **PollyObject**  
+
+An object that has color
+
+### ColorfulObject()
+*Description*: A constructor that creates a new ColorfulObject  
+*Parameters*: float x (x position), float y (y position)  
+*Returns*: A ColorfulObject   
+
+### setBorderColor()
+*Description*: Sets the color of the object's border  
+*Parameters*: int r (red value), int g (green value), int b (blue value)  
+*Returns*: Void  
+
+### setFillColor()   
+*Description*: Sets the inner color of the object, not including the border    
+*Parameters*: int r (red value), int g (green value), int b (blue value)  
+*Returns*: Void  
+
+### int[] getBorderColor()
+*Description*: Returns an int array with values that make up the border color. Position 0 is the red value, position 1 is the green value, and position 3 is the blue value.   
+*Parameters*: None  
+*Returns*: int[]  
+
+### int[] getFillColor()
+*Description*: Returns an int array with values that make up the fill color. Position 0 is the red value, position 1 is the green value, and position 3 is the blue value.   
+*Parameters*: None  
+*Returns*: int[]  
+
 ## DrawSpace
 public class **DrawSpace** extends **ColorfulObject**
 
-The DrawSpace represents the section of the canvas that the user draws on. It includes all the objects the user draws.
+The DrawSpace represents the section of the canvas that the user draws on. It also includes all the objects the user draws.
 
 ### DrawSpace()
 *Description*: A constructor that creates a new DrawSpace object
@@ -34,3 +101,6 @@ The DrawSpace represents the section of the canvas that the user draws on. It in
 *Description*: 
 *Parameters*: Void
 *Returns*: Void
+
+Questions
+- Is r for rotation in degrees?

@@ -1,6 +1,6 @@
 # Backend
 
-Note that the x and y positions in the backend are different from the frontend.
+Note that the x and y positions in the backend are different from the frontend. The backend uses relational fractions, and the frontend uses coordinates. See "toCoordinates()" and "fromCoordinates()" in the DrawSpace class for information on how positions are translated from the frontend to backend and vice-versa.
 
 ## PollyObject  
 public abstract class **PollyObject**  

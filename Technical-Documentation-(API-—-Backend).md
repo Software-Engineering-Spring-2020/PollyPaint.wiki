@@ -28,9 +28,9 @@ A PollyObject applies to most objects in PollyPaint that can be displayed, such 
 *Returns*: float[]  
 
 ### getRotation()
-*Description*: Returns number of degrees a PollyObject is rotated
-*Parameters*: None
-*Returns*: int
+*Description*: Returns number of degrees a PollyObject is rotated  
+*Parameters*: None  
+*Returns*: int  
 
 ### display()   
 *Description*: Displays a PollyObject on the canvas
@@ -88,7 +88,7 @@ public class **group** extends **PollyObject**
 ### setPosition
 *Description*: Sets the position of the group
 *Parameters*: float x (x position), float y (y position)  
-*Returns*: Void
+*Returns*: Void  
 **Note**: This functionality might move to a different part of the code.
 
 ## DrawSpace

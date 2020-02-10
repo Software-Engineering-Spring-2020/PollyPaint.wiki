@@ -61,6 +61,10 @@ The blue circle is an object on the draw space, a shape that a user has created.
 ## Home with Single Object Selected
 ![Home with Single Object Selected](https://raw.githubusercontent.com/Software-Engineering-Spring-2020/PollyPaint/gh-pages/Functional%20Specification/Mockups/Home%20with%20Single%20Object%20Selected.svg?sanitize=true)
 
+1. ⟳ A curved arrow icon next to a text field measured in degrees. Typing into this field and pressing enter rotates the selected object by the number of degrees entered.
+2. ⯐ A target icon next to two text fields measured in units that represent coordinates, `x` and `y` respectively. Typing into these fields and pressing enters moves the object to the coordinates entered.
+3. A double-sided diagonal line icon next to a text field measured in percentage. Typing into this field and pressing enter scales the object relative to its initial size.
+
 ## Home with Multiple Objects Selected
 ![Home with Multiple Objects Selected](https://raw.githubusercontent.com/Software-Engineering-Spring-2020/PollyPaint/gh-pages/Functional%20Specification/Mockups/Home%20with%20Multiple%20Objects%20Selected.svg?sanitize=true)
 

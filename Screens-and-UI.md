@@ -49,17 +49,8 @@ The blue circle is an object on the draw space, a shape that a user has created.
 
 > Poor Documentation: Grids are very difficult to create using [Pencil](https://pencil.evolus.vn/Downloads.html). Each grid box should be exactly X by X units.
 
-## Home with Hamburger Dropdown
-![Home with Hamburger Dropdown](https://raw.githubusercontent.com/Software-Engineering-Spring-2020/PollyPaint/gh-pages/Functional%20Specification/Mockups/Home%20with%20Hamburger%20Dropdown.svg?sanitize=true)
-
 ## Home with Single Object Selected
 ![Home with Single Object Selected](https://raw.githubusercontent.com/Software-Engineering-Spring-2020/PollyPaint/gh-pages/Functional%20Specification/Mockups/Home%20with%20Single%20Object%20Selected.svg?sanitize=true)
-
-## Home with Single Object Selected and Color Dropdown
-![Home with Single Object Selected and Color Dropdown](https://raw.githubusercontent.com/Software-Engineering-Spring-2020/PollyPaint/gh-pages/Functional%20Specification/Mockups/Home%20with%20Single%20Object%20Selected%20and%20Color%20Dropdown.svg?sanitize=true)
-
-## Home with Single Object Selected and Color Popup
-![Home with Single Object Selected and Color Popup](https://raw.githubusercontent.com/Software-Engineering-Spring-2020/PollyPaint/gh-pages/Functional%20Specification/Mockups/Home%20with%20Single%20Object%20Selected%20and%20Color%20Popup.svg?sanitize=true)
 
 ## Home with Multiple Objects Selected
 ![Home with Multiple Objects Selected](https://raw.githubusercontent.com/Software-Engineering-Spring-2020/PollyPaint/gh-pages/Functional%20Specification/Mockups/Home%20with%20Multiple%20Objects%20Selected.svg?sanitize=true)

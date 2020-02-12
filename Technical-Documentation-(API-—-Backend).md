@@ -1,12 +1,12 @@
 # Backend
 # Main backend files
 
-The only class accessible from the frontend is Window. All needed DrawSpace functionality is in this class.
+The only class accessible from the frontend is Window. All needed DrawSpace functionality is in this class. Other classes are protected and only accessible within the backend package.
 
 Note that the x and y positions in the backend are different from the frontend. The backend uses relational fractions, and the frontend uses coordinates. See "translateCoordinates()" in the DrawSpace class for information on how positions are translated from the frontend to backend.
 
 ## ColorfulObject
-private abstract class **ColorfulObject** extends **PollyObject**  
+protected abstract class **ColorfulObject** extends **PollyObject**  
 
 An PollyObject that has border and/or fill color
 
@@ -18,17 +18,17 @@ An PollyObject that has border and/or fill color
 ### setColor()
 *Description*: Sets the color of the object's fill and border
 *Parameters*: int r (red value), int g (green value), int b (blue value)  
-*Returns*: Void  
+*Returns*: void  
 
 ### setBorderColor()
 *Description*: Sets the color of the object's border  
 *Parameters*: int r (red value), int g (green value), int b (blue value)  
-*Returns*: Void  
+*Returns*: void  
 
 ### setFillColor()   
 *Description*: Sets the inner color of the object, not including the border    
 *Parameters*: int r (red value), int g (green value), int b (blue value)  
-*Returns*: Void  
+*Returns*: void  
 
 ### int[] getBorderColor()
 *Description*: Returns an int array with values that make up the border color. Position 0 is the red value, position 1 is the green value, and position 3 is the blue value.   
@@ -46,7 +46,7 @@ An PollyObject that has border and/or fill color
 *Returns*: void
 
 ## DrawSpace
-public class **DrawSpace** extends **ColorfulObject**  
+protected class **DrawSpace** extends **ColorfulObject**  
 
 The DrawSpace represents the section of the canvas that the user draws on. It also includes all the objects the user draws.  
 
@@ -116,7 +116,7 @@ The DrawSpace represents the section of the canvas that the user draws on. It al
 *Returns*: void
 
 ## Group  
-private class **group** extends **PollyObject**  
+protected class **group** extends **PollyObject**  
 
 ### Group()  
 *Description*: A constructor that creates a new Group object.  
@@ -136,11 +136,11 @@ private class **group** extends **PollyObject**
 ### setPosition
 *Description*: Sets the position of the group
 *Parameters*: float x (x position), float y (y position)  
-*Returns*: Void  
+*Returns*: void  
 **Note**: This functionality might move to a different part of the code.
 
 ## PollyObject  
-private abstract class **PollyObject** extends **PShape**    
+protected abstract class **PollyObject** extends **PShape**    
 
 A PollyObject applies to most objects in PollyPaint that can be displayed, such as shapes, lines, and the DrawSpace  
 
@@ -157,12 +157,12 @@ A PollyObject applies to most objects in PollyPaint that can be displayed, such 
 ### setPosition()  
 *Description*: Sets the PollyObject's x and y coordinates    
 *Parameters*: float x (x position), float y (y position)  
-*Returns*: Void  
+*Returns*: void  
 
 ### setRelativeRotate()
 *Description*: Increases PollyObject's rotates by a certain number of degrees     
 *Parameters*: float r (degrees to add to rotation)  
-*Returns*: Void  
+*Returns*: void  
 
 ### getDimensions()   
 *Description*:
@@ -401,3 +401,5 @@ Window question
 - What do deleteLast() and restoreLast() do? Does deleteLast() delete the last shape selected? If not, what shape does it delete? Does restoreLast() restore the last object trashed?
 Drawspace questions
 - What is relativePan() vs pan()?
+PollyObject question
+- What is getDimensions supposed to do? (I assume it's meant to return an int[] with the object's width and height, but it doesn't look like it does that currently?)

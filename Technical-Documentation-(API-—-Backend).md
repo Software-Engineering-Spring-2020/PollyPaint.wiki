@@ -45,6 +45,76 @@ An PollyObject that has border and/or fill color
 *Parameters*: float a
 *Returns*: void
 
+## DrawSpace
+public class **DrawSpace** extends **ColorfulObject**  
+
+The DrawSpace represents the section of the canvas that the user draws on. It also includes all the objects the user draws.  
+
+### DrawSpace()  
+*Description*: A constructor that creates a new DrawSpace object  
+*Parameters*: sketch, float x, float y, float w, float h  
+*Returns*: A DrawSpace object  
+
+## getAllObjects()  
+*Description*: Gets a list of all objects in the DrawSpace.  
+*Parameters*: None  
+*Returns*: ArrayList<PollyObject>  
+
+### getObjectAt()
+*Description*: Returns the object at the same location as the mouse.   
+*Parameters*: float mouseX (mouse x position), float mouseY (mouse y position)  
+*Returns*: Void  
+
+### getNumObjects()   
+*Description*: Returns number of objects in the drawSpace.  
+*Parameters*: None  
+*Returns*: int  
+
+### translateCoordinates()   
+*Description*: Translates from relational fractions (used on the backend) to coordinates (used on the frontend)  
+*Parameters*: float x, float y, float zoom  
+*Returns*: float[] | The first float is the x position, the second the y position   
+
+### relativePan()  
+*Description*:
+*Parameters*: float xo, float yo, float zoom
+*Returns*: float[]
+
+### pan()   
+*Description*: 
+*Parameters*: float x, float y
+*Returns*: void
+
+### setPosition() 
+*Description*: Sets position of the DrawSpace  
+*Parameters*: float x, float y  
+*Returns*:  void
+
+### display()  
+*Description*: Displays the DrawSpace and all the objects present on it. It calls the individual display function of each object in the DrawSpace.  
+*Parameters*: float zoom, boolean showGrid, float gridSpacing    
+*Returns*: Void  
+
+### addShape()  
+*Description*: Add a shape to the DrawSpace. Returns boolean of if action was successful.  
+*Parameters*: PollyObject shape  
+*Returns*: boolean  
+
+### indexOf()  
+*Description*: Returns the index of a PollyObject from the list of objects in the DrawSpace  
+*Parameters*: PollyObject shape  
+*Returns*: int  
+
+### getDimensions()  
+*Description*: Returns dimensions of the DrawSpace  
+*Parameters*: None  
+*Returns*: float[] | The first element is the pixelWidth, the second is the pixelHeight  
+
+### displayGrid()   
+*Description*: Displays grid over the DrawSpace  
+*Parameters*: float spacing  
+*Returns*: void
+
 ## Group  
 private class **group** extends **PollyObject**  
 
@@ -69,71 +139,6 @@ private class **group** extends **PollyObject**
 *Returns*: Void  
 **Note**: This functionality might move to a different part of the code.
 
-## DrawSpace
-public class **DrawSpace** extends **ColorfulObject**  
-
-The DrawSpace represents the section of the canvas that the user draws on. It also includes all the objects the user draws.  
-
-### DrawSpace()  
-*Description*: A constructor that creates a new DrawSpace object  
-*Parameters*: sketch, float x, float y, float w, float h  
-*Returns*: A DrawSpace object  
-
-## getAllObjects()  
-*Description*: Gets a list of all other objects in the DrawSpace.  
-*Parameters*: None  
-*Returns*: ArrayList<PollyObject>  
-
-### getObjectAt()
-*Description*: Returns the object at the same location as the mouse.   
-*Parameters*: float mouseX (mouse x position), float mouseY (mouse y position)  
-*Returns*: Void  
-
-### getNumObjects()   
-*Description*: Returns number of objects in the drawSpace.  
-*Parameters*: None  
-*Returns*: int  
-
-### translateCoordinates()   
-*Description*: Translates from relational fractions (used on the backend) to coordinates (used on the frontend)  
-*Parameters*: float x, float y, float zoom  
-*Returns*: float[] | The first float is the x position, the second the y position   
-
-### relativePan()  
-*Description*: 
-*Parameters*:
-*Returns*:
-
-### pan()   
-*Description*: 
-*Parameters*:
-*Returns*:
-
-### setPosition() 
-*Description*: 
-*Parameters*:
-*Returns*:
-
-### display()  
-*Description*: Displays the DrawSpace and all the objects present on it. It calls the individual display function of each object in the DrawSpace.  
-*Parameters*: float zoom  
-*Returns*: Void  
-
-### addShape()  
-*Description*: Add a shape to the DrawSpace. Returns boolean of if action was successful.  
-*Parameters*: PollyObject shape  
-*Returns*: boolean  
-
-### indexOf()  
-*Description*: Returns the index of a PollyObject from the list of objects in the DrawSpace  
-*Parameters*: PollyObject shape  
-*Returns*: int  
-
-### getDimensions()  
-*Description*: Returns dimensions of the DrawSpace  
-*Parameters*: None
-*Returns*: float[] | The first element is the pixelWidth, the second is the pixelHeight  
-
 ## PollyObject  
 private abstract class **PollyObject** extends **PShape**    
 
@@ -143,7 +148,6 @@ A PollyObject applies to most objects in PollyPaint that can be displayed, such 
 *Description*: A constructor that creates a new PollyObject object  
 *Parameters*: sketch, float x (x position), float y (y position)  
 *Returns*: A PollyObject object  
-
 
 ### getPosition  
 *Description*: Returns x and y coordinates of the PollyObject, in that order  
@@ -193,6 +197,8 @@ public class Window
 *Parameters*: sketch, float x (x position), float y (y position), float w (width), float h (height)
 *Returns*: A Window object   
 
+***DRAWSPACE RELATED FUNCTIONALITY***
+
 ### createDrawSpace()  
 *Description*: Creates a new DrawSpace object  
 *Parameters*: sketch, float x (x position), float y (y position), float w (width), float h (height)   
@@ -204,9 +210,9 @@ public class Window
 *Returns*: void  
 
 ### display()   
-*Description*:
-*Parameters*:  
-*Returns*:  
+*Description*: Displays drawSpace  
+*Parameters*: none
+*Returns*: void    
 
 ### withinCanvas()  
 *Description*: Determines if an x and y position is within the DrawSpace   
@@ -214,37 +220,44 @@ public class Window
 *Returns*: Boolean  
 
 ### canvasPan()  
-*Description*: Pans the DrawSpace
+*Description*: Pans the DrawSpace  
 *Parameters*: float xo, float yo  
 *Returns*: Void  
 
 ### reCenter()
-*Description*: Re-centers the DrawSpace to its initial position
-*Parameters*: None
-*Returns*: Void
+*Description*: Re-centers the DrawSpace to its initial position  
+*Parameters*: None  
+*Returns*: Void  
+
+### toggleGrid()   
+*Description*: Toggles grid from "on" to "off" and "off" to "on"
+*Parameters*: none
+*Returns*: void 
+
+### setGridSpacing()  
+*Description*: Set the size of spacing on the grid  
+*Parameters*: float spacing  
+*Returns*: void  
+
+**TOOLBAR RELATED FUNCTIONALITY**
 
 ### createShape ()  
 *Description*: Creates a shape on the DrawSpace. Returns boolean of if action was successful.  
 *Parameters*: float x, float y, char shape   
 *Returns*: boolean   
 
-### panSelected()
+### selectedPan()
 *Description*: 
 *Parameters*: float x, float y  
-*Returns*: void
-
-### pan()
-*Description*: 
-*Parameters*:
-*Returns*:
+*Returns*: void  
 
 ### setFillColor()   
-*Description*: Sets the inner color of the object, not including the border    
+*Description*: Sets the inner color of new objects to be created, not including the border    
 *Parameters*: int r (red value), int g (green value), int b (blue value)  
 *Returns*: Void  
 
 ### setBorderColor()
-*Description*: Sets the color of the object's border  
+*Description*: Sets the color of the border, of new objects to be created 
 *Parameters*: int r (red value), int g (green value), int b (blue value)  
 *Returns*: Void  
 
@@ -292,6 +305,8 @@ public class Window
 *Description*: Pastes a shape that has been copied.  
 *Parameters*: None
 *Returns*: Void  
+
+**DRAWING RELATED FUNCTIONALITY**
 
 ### setThickness()  
 *Description*: Sets the thickness of shape borders for newly-drawn shapes  
@@ -379,10 +394,10 @@ public class *ShapeFactory*
 No code for this exists yet: documentation to be added
 
 # Questions
-- What does display in Window do? Does it display the DrawSpace with the zoom?
-- How does canvasPan work?
+Window question
+- How does canvasPan work? What do the xo and yo positions do?
 - What does panSelected do?
-- What do setFillColor() and setBorderColor() change?
-- deleteLast() and restoreLast()
-- relativePan vs pan
-- Why are there three constructors in ellipse class?
+- Confirm: do setFillColor() and setBorderColor() set the fill and border color for new objects that are created?
+- What do deleteLast() and restoreLast() do? Does deleteLast() delete the last shape selected? If not, what shape does it delete? Does restoreLast() restore the last object trashed?
+Drawspace questions
+- What is relativePan() vs pan()?

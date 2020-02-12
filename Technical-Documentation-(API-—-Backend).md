@@ -5,6 +5,8 @@ The only class accessible from the frontend is Window. All needed DrawSpace func
 
 Note that the x and y positions in the backend are different from the frontend. The backend uses relational fractions, and the frontend uses coordinates. See "translateCoordinates()" in the DrawSpace class for information on how positions are translated from the frontend to backend.
 
+xo, yo, and basically any letter +o is represents translation or distance of change.
+
 ## ColorfulObject
 protected abstract class **ColorfulObject** extends **PollyObject**  
 
@@ -76,12 +78,12 @@ The DrawSpace represents the section of the canvas that the user draws on. It al
 *Returns*: float[] | The first float is the x position, the second the y position   
 
 ### relativePan()  
-*Description*:
-*Parameters*: float xo, float yo, float zoom
+*Description*: Pans taking in account zoom factor  
+*Parameters*: float xo, float yo, float zoom  
 *Returns*: float[]
 
 ### pan()   
-*Description*: 
+*Description*: Pans working off window coordinates  
 *Parameters*: float x, float y
 *Returns*: void
 
@@ -106,9 +108,10 @@ The DrawSpace represents the section of the canvas that the user draws on. It al
 *Returns*: int  
 
 ### getDimensions()  
-*Description*: Returns dimensions of the DrawSpace  
+*Description*: Returns four corners of the bounding box  
 *Parameters*: None  
 *Returns*: float[] | The first element is the pixelWidth, the second is the pixelHeight  
+**Note: Has not been written yet / has purpose right now**
 
 ### displayGrid()   
 *Description*: Displays grid over the DrawSpace  
@@ -220,7 +223,7 @@ public class Window
 *Returns*: Boolean  
 
 ### canvasPan()  
-*Description*: Pans the DrawSpace  
+*Description*: Pans the DrawSpace 
 *Parameters*: float xo, float yo  
 *Returns*: Void  
 
@@ -247,7 +250,7 @@ public class Window
 *Returns*: boolean   
 
 ### selectedPan()
-*Description*: 
+*Description*: Shifts all selected shapes by an amount  
 *Parameters*: float x, float y  
 *Returns*: void  
 
@@ -282,14 +285,14 @@ public class Window
 *Returns*: boolean  
 
 ### deleteLast()  
-*Description*: 
-*Parameters*:
-*Returns*:
+*Description*: Deletes the last object created  
+*Parameters*: None  
+*Returns*: void  
 
 ### restoreLast()  
-*Description*: 
-*Parameters*:
-*Returns*:
+*Description*: Restores the last object trashed  
+*Parameters*: None  
+*Returns*: void  
 
 ### clear()  
 *Description*: Deletes all objects on the DrawSpace  
@@ -392,14 +395,3 @@ public class *ShapeFactory*
 # shapes  
 
 No code for this exists yet: documentation to be added
-
-# Questions
-Window question
-- How does canvasPan work? What do the xo and yo positions do?
-- What does panSelected do?
-- Confirm: do setFillColor() and setBorderColor() set the fill and border color for new objects that are created?
-- What do deleteLast() and restoreLast() do? Does deleteLast() delete the last shape selected? If not, what shape does it delete? Does restoreLast() restore the last object trashed?
-Drawspace questions
-- What is relativePan() vs pan()?
-PollyObject question
-- What is getDimensions supposed to do? (I assume it's meant to return an int[] with the object's width and height, but it doesn't look like it does that currently?)

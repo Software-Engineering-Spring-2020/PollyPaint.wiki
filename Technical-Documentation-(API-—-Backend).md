@@ -4,41 +4,6 @@ The only class accessible from the frontend is Window. All needed DrawSpace func
 
 Note that the x and y positions in the backend are different from the frontend. The backend uses relational fractions, and the frontend uses coordinates. See "translateCoordinates()" in the DrawSpace class for information on how positions are translated from the frontend to backend.
 
-## PollyObject  
-private abstract class **PollyObject**  
-
-A PollyObject applies to most objects in PollyPaint that can be displayed, such as shapes, lines, and the DrawSpace  
-
-### PollyObject()  
-*Description*: A constructor that creates a new PollyObject object  
-*Parameters*: Float x (x position), float y (y position)  
-*Returns*: A PollyObject object  
-
-### setPosition()  
-*Description*: Sets the PollyObject's x and y coordinates    
-*Parameters*: float x (x position), float y (y position)  
-*Returns*: Void  
-
-### setRotation()
-*Description*: Sets the degrees the PollyObject is rotated  
-*Parameters*: float r (degrees to rotate object)  
-*Returns*: Void  
-
-### getPosition  
-*Description*: Returns x and y coordinates of the PollyObject, in that order  
-*Parameters*: None  
-*Returns*: float[]  
-
-### getRotation()
-*Description*: Returns number of degrees a PollyObject is rotated  
-*Parameters*: None  
-*Returns*: int  
-
-### display()   
-*Description*: Displays a PollyObject on the canvas
-*Parameters*: float[] pos | The first float is the x position, the second the y position  
-*Returns*: Void   
-
 ## ColorfulObject
 private abstract class **ColorfulObject** extends **PollyObject**  
 
@@ -46,8 +11,13 @@ An PollyObject that has border and/or fill color
 
 ### ColorfulObject()
 *Description*: A constructor that creates a new ColorfulObject  
-*Parameters*: float x (x position), float y (y position) | Sets the x and y positions in Superclass  
+*Parameters*: sketch, float x (x position), float y (y position), int[] fillColor, int[] borderColor | Sets the x and y positions in Superclass  
 *Returns*: A ColorfulObject   
+
+### setColor()
+*Description*: Sets the color of the object's fill and border
+*Parameters*: int r (red value), int g (green value), int b (blue value)  
+*Returns*: Void  
 
 ### setBorderColor()
 *Description*: Sets the color of the object's border  
@@ -64,17 +34,22 @@ An PollyObject that has border and/or fill color
 *Parameters*: None  
 *Returns*: int[]  
 
-### int[] getFillColor()
+### getFillColor()
 *Description*: Returns an int array with values that make up the fill color. Position 0 is the red value, position 1 is the green value, and position 3 is the blue value.   
 *Parameters*: None  
 *Returns*: int[]  
+
+### setAlpha()   
+*Description*: Sets the Alpha, or transparency, of the object
+*Parameters*: float a
+*Returns*: void
 
 ## Group  
 private class **group** extends **PollyObject**  
 
 ### Group()  
 *Description*: A constructor that creates a new Group object.  
-*Parameters*:  float x (x position), float y (y position) | Sets the x and y positions in Superclass 
+*Parameters*:  sketch, float x (x position), float y (y position) | Sets the x and y positions in Superclass 
 *Returns*: A Group object  
 
 ### addMembers
@@ -157,6 +132,57 @@ The DrawSpace represents the section of the canvas that the user draws on. It al
 *Description*: Returns dimensions of the DrawSpace  
 *Parameters*: None
 *Returns*: float[] | The first element is the pixelWidth, the second is the pixelHeight  
+
+## PollyObject  
+private abstract class **PollyObject** extends **PShape**    
+
+A PollyObject applies to most objects in PollyPaint that can be displayed, such as shapes, lines, and the DrawSpace  
+
+### PollyObject()  
+*Description*: A constructor that creates a new PollyObject object  
+*Parameters*: sketch, float x (x position), float y (y position)  
+*Returns*: A PollyObject object  
+
+
+### getPosition  
+*Description*: Returns x and y coordinates of the PollyObject, in that order  
+*Parameters*: None  
+*Returns*: float[]  
+
+### setPosition()  
+*Description*: Sets the PollyObject's x and y coordinates    
+*Parameters*: float x (x position), float y (y position)  
+*Returns*: Void  
+
+### setRelativeRotate()
+*Description*: Increases PollyObject's rotates by a certain number of degrees     
+*Parameters*: float r (degrees to add to rotation)  
+*Returns*: Void  
+
+### getDimensions()   
+*Description*:
+*Parameters*:
+*Returns*:
+
+### withinScope()   
+*Description*: Checks to see if coordinates are within bounding box of the object   
+*Parameters*: float x, float y  
+*Returns*: boolean
+
+### display()   
+*Description*: Displays a PollyObject on the DrawSpace
+*Parameters*: none
+*Returns*: void   
+
+### pan()  
+*Description*: Changes PollyObject's position by an x and y value   
+*Parameters*: float xo, float yo  
+*Returns*: void
+
+### enlarge()  
+*Description*: Enlarges PollyObject by a certain factor
+*Parameters*: float factor   
+*Returns*: void  
 
 ## Window
 public class Window

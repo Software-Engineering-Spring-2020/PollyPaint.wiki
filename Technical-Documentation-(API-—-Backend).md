@@ -1,4 +1,5 @@
 # Backend
+# Main backend files
 
 The only class accessible from the frontend is Window. All needed DrawSpace functionality is in this class.
 
@@ -11,7 +12,7 @@ An PollyObject that has border and/or fill color
 
 ### ColorfulObject()
 *Description*: A constructor that creates a new ColorfulObject  
-*Parameters*: sketch, float x (x position), float y (y position), int[] fillColor, int[] borderColor | Sets the x and y positions in Superclass  
+*Parameters*: sketch, float x (x position), float y (y position), int[] fillColor, int[] borderColor | Sets the sketch, x position, and y position in Superclass  
 *Returns*: A ColorfulObject   
 
 ### setColor()
@@ -297,6 +298,86 @@ public class Window
 *Parameters*: int size  
 *Returns*: void   
 
+# Shapes  
+
+## Ellipse   
+class **Ellipse** extends **ColorfulObject**  
+
+### Ellipse()  
+*Description*: A constructor that creates a new Ellipse object  
+*Parameters*: sketch, float x, float y, float w, float h, int[] fillColor, int[] borderColor | Sketch, x, y, fillColor, and borderColor are set in Superclass  
+*Returns*: Ellipse  
+
+### Ellipse()  
+*Description*: A constructor that creates a new Ellipse object  
+*Parameters*: sketch, float x, float y, float d, int[] fillColor, int[] borderColor  
+*Returns*: Ellipse  
+
+### Ellipse()  
+*Description*: A constructor that creates a new Ellipse object  
+*Parameters*: sketch, float x, float y, int[] fillColor, int[] borderColor  
+*Returns*: Ellipse  
+
+## Rectangle
+class **Rectangle** extends **ColorfulObject**  
+
+### Rectangle()  
+*Description*: A constructor that creates a new Rectangle object  
+*Parameters*: sketch, float x, float y, float w, float h, int[] fillColor, int[] borderColor  
+*Returns*: Rectangle   
+
+### Rectangle()  
+*Description*: A constructor that creates a new Rectangle object  
+*Parameters*: sketch, float x, float y, float d, int[] fillColor, int[] borderColor  
+*Returns*: Rectangle   
+
+### Rectangle()  
+*Description*: A constructor that creates a new Rectangle object  
+*Parameters*: sketch, float x, float y, int[] fillColor, int[] borderColor  
+*Returns*: Rectangle   
+
+## ShapeFactory
+public class *ShapeFactory*  
+
+### createShape()   
+*Description*: Creates a shape based on the user-input char. 'e' corresponds to Circle, 'r' corresponds to Rectangle.  
+*Parameters*: float x, float y, char shape, int[] fillColor, int[] borderColor  
+*Returns*: null  
+
+### createEllipse()  
+*Description*: Creates an Ellipse object  
+*Parameters*: float x, float y, float d, int[] fillColor, int[] borderColor  
+*Returns*: Ellipse  
+
+### createCircle()  
+*Description*: Creates a circle, which is an Ellipse object  
+*Parameters*: float x, float y, float d, int[] fillColor, int[] borderColor  
+*Returns*: Ellipse  
+
+### createCircle()  
+*Description*: Creates a circle, which is an Ellipse object  
+*Parameters*: float x, float y, int[] fillColor, int[] borderColor  
+*Returns*: Ellipse  
+
+### createRect()    
+*Description*: Creates a Rectangle object  
+*Parameters*: float x, float y, float w, float h, int[] fillColor, int[] borderColor  
+*Returns*: Rectangle    
+
+### createSquare()    
+*Description*: Creates a square, which is a Rectangle object  
+*Parameters*: float x, float y, float d, int[] fillColor, int[] borderColor  
+*Returns*: Rectangle    
+
+### createRect()    
+*Description*: Creates a Rectangle object  
+*Parameters*: float x, float y, int[] fillColor, int[] borderColor  
+*Returns*: Rectangle   
+
+# shapes  
+
+No code for this exists yet: documentation to be added
+
 # Questions
 - What does display in Window do? Does it display the DrawSpace with the zoom?
 - How does canvasPan work?
@@ -304,3 +385,4 @@ public class Window
 - What do setFillColor() and setBorderColor() change?
 - deleteLast() and restoreLast()
 - relativePan vs pan
+- Why are there three constructors in ellipse class?

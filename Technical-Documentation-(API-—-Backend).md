@@ -8,21 +8,16 @@ Note that the x and y positions in the backend are different from the frontend. 
 xo, yo, and basically any letter +o is represents translation or distance of change.
 
 ## ColorfulObject
-protected abstract class **ColorfulObject** extends **PollyObject**  
+protected abstract class **ColorfulObject** extends **PollyObject** implements **Serializable**  
 
 An PollyObject that has border and/or fill color
 
 ### ColorfulObject()
 *Description*: A constructor that creates a new ColorfulObject  
-*Parameters*: sketch, float x (x position), float y (y position), int[] fillColor, int[] borderColor | Sets the sketch, x position, and y position in Superclass  
+*Parameters*: sketch, float x (x position), float y (y position), int[] fillColor, int[] boarderColor | Sets the sketch, x position, and y position in Superclass  
 *Returns*: A ColorfulObject   
 
-### setColor()
-*Description*: Sets the color of the object's fill and border
-*Parameters*: int r (red value), int g (green value), int b (blue value)  
-*Returns*: void  
-
-### setBorderColor()
+### setBoarderColor()
 *Description*: Sets the color of the object's border  
 *Parameters*: int r (red value), int g (green value), int b (blue value)  
 *Returns*: void  
@@ -41,11 +36,6 @@ An PollyObject that has border and/or fill color
 *Description*: Returns an int array with values that make up the fill color. Position 0 is the red value, position 1 is the green value, and position 3 is the blue value.   
 *Parameters*: None  
 *Returns*: int[]  
-
-### setAlpha()   
-*Description*: Sets the Alpha, or transparency, of the object
-*Parameters*: float a
-*Returns*: void
 
 ## DrawSpace
 protected class **DrawSpace** extends **ColorfulObject**  
@@ -66,6 +56,11 @@ The DrawSpace represents the section of the canvas that the user draws on. It al
 *Description*: Returns the object at the same location as the mouse.   
 *Parameters*: float mouseX (mouse x position), float mouseY (mouse y position)  
 *Returns*: Void  
+
+### withinScope()  
+*Description*: Determines if an x and y position is within the DrawSpace  
+*Parameters*: float x, float y
+*Returns*: Boolean  
 
 ### getNumObjects()   
 *Description*: Returns number of objects in the drawSpace.  
@@ -97,8 +92,13 @@ The DrawSpace represents the section of the canvas that the user draws on. It al
 *Parameters*: float zoom, boolean showGrid, float gridSpacing    
 *Returns*: Void  
 
-### addShape()  
-*Description*: Add a shape to the DrawSpace. Returns boolean of if action was successful.  
+### addObject()  
+*Description*: Add an object to the DrawSpace. Returns boolean of if action was successful.  
+*Parameters*: PollyObject shape  
+*Returns*: boolean  
+
+### removeObject()  
+*Description*: Removes an object from the DrawSpace. Returns boolean of if action was successful.  
 *Parameters*: PollyObject shape  
 *Returns*: boolean  
 
@@ -106,6 +106,26 @@ The DrawSpace represents the section of the canvas that the user draws on. It al
 *Description*: Returns the index of a PollyObject from the list of objects in the DrawSpace  
 *Parameters*: PollyObject shape  
 *Returns*: int  
+
+### getShape()  
+*Description*: Returns a shape of a certain index from the list of objects in the DrawSpace  
+*Parameters*: int i  
+*Returns*: PollyObject  
+
+### addComment()  
+*Description*: Adds a comment to list of objects in the DrawSpace. Returns boolean of if action was successful.    
+*Parameters*: PollyObject Shape  
+*Returns*: boolean  
+
+### removeComment()  
+*Description*: Removes a comment to list of objects in the DrawSpace. Returns boolean of if action was successful.    
+*Parameters*: PollyObject Shape  
+*Returns*: boolean  
+
+### getComment
+*Description*: Returns a comment of a certain index from the list of comments in the DrawSpace  
+*Parameters*: int i  
+*Returns*: PollyObject  
 
 ### getDimensions()  
 *Description*: Returns four corners of the bounding box  
@@ -119,28 +139,66 @@ The DrawSpace represents the section of the canvas that the user draws on. It al
 *Returns*: void
 
 ## Group  
-protected class **group** extends **PollyObject**  
+protected class **group** extends **PollyObject** implements **Serializable**    
 
 ### Group()  
 *Description*: A constructor that creates a new Group object.  
 *Parameters*:  sketch, float x (x position), float y (y position) | Sets the x and y positions in Superclass 
 *Returns*: A Group object  
 
-### addMembers
-*Description*: Adds objects to the group  
-*Parameters*: ArrayList<Object> prospectives  
-*Returns*: Void  
+### display()
+Currently blank function  
 
-### getMembers
-*Description*: Returns a list of all the objects in the group  
-*Parameters*: None  
-*Returns*:  ArrayList<Object> 
-
-### setPosition
-*Description*: Sets the position of the group
-*Parameters*: float x (x position), float y (y position)  
+### pan()  
+*Description*: Pans all the objects in the group  
+*Parameters*: float xo, float yo  
 *Returns*: void  
-**Note**: This functionality might move to a different part of the code.
+
+## resize()  
+Currently blank function  
+
+## NonShape  
+public abstract class **NonShape** extends **ColorfulObject**  
+
+### NonShape()  
+*Description*: A constructor that creates a new NonShape object  
+*Parameters*: sketch, float x, float y, float strokeWeight, int[] fillColor, int[] boarderColor | All set in superclass  
+*Returns*: NonShape  
+
+### setSettings()  
+*Description*: Sets the settings of NonShape  
+*Parameters*: None  
+*Returns*: void  
+
+### setStrokeWeight()  
+*Description*: Sets the stroke weight of the NonShape  
+*Parameters*: float wgt  
+*Returns*: void
+
+### setBoarderColor()  
+*Description*: Sets border color of NonShape  
+*Parameters*: int r, int g, int b  
+*Returns*: void  
+
+### setFillColor()  
+*Description*: Sets fill color of NonShape  
+*Parameters*: int r, int g, int b  
+*Returns*: void  
+
+### display()  
+*Description*: Displays NonShape  
+*Parameters*: None  
+*Returns*: void  
+
+### pan()  
+*Description*: Pans NonShape  
+*Parameters*: float xo, float yo  
+*Returns*: void  
+
+### setRelativeRotate()  
+*Description*: Rotates NonShape  
+*Parameters*: float ro  
+*Returns*: void 
 
 ## PollyObject  
 protected abstract class **PollyObject** extends **PShape**    
@@ -168,9 +226,7 @@ A PollyObject applies to most objects in PollyPaint that can be displayed, such 
 *Returns*: void  
 
 ### getDimensions()   
-*Description*:
-*Parameters*:
-*Returns*:
+This function is blank
 
 ### withinScope()   
 *Description*: Checks to see if coordinates are within bounding box of the object   
@@ -182,14 +238,70 @@ A PollyObject applies to most objects in PollyPaint that can be displayed, such 
 *Parameters*: none
 *Returns*: void   
 
+### getBoundingBoxPoints()  
+*Description*: Generates four bounding box points around PollyObject, using width and height. Points are not rotated if the PollyObject is rotated.    
+*Parameters*: none
+*Returns*: PVector[] | Array is four points long  
+
+### getRotatedBoundingBoxPoints()  
+*Description*: Generates four bounding box points around PollyObject, using width and height. Corresponds with a rotated PollyObject.    
+*Parameters*: none
+*Returns*: PVector[] | Array is four points long  
+
+### rotateAbout()  
+*Description*: Rotates PollyObject around a point  
+*Parameters*: PVector rotatePoint, PVector anchor, float degree  
+*Returns*: Pvector  
+
+### display()  
+Function is empty
+
 ### pan()  
 *Description*: Changes PollyObject's position by an x and y value   
 *Parameters*: float xo, float yo  
 *Returns*: void
 
-### enlarge()  
-*Description*: Enlarges PollyObject by a certain factor
+### resize()  
+*Description*: Resizes PollyObject by a certain factor
 *Parameters*: float factor   
+*Returns*: void  
+
+## Shape  
+public abstract class **Shape** extends **ColorfulObject** implements **Serializable**
+
+### Shape()  
+*Description*: A constructor to create a new Shape object  
+*Parameters*: sketch, float x, float y, float strokeWeight, int[] fillColor, int[] boardercolor  
+*Returns*: Shape  
+
+### setSettings()  
+*Description*: Sets the settings of Shape  
+*Parameters*: None  
+*Returns*: void  
+
+### setStrokeWeight()  
+*Description*: Sets the stroke weight of Shape  
+*Parameters*: float wgt  
+*Returns*: void
+
+### setBoarderColor()  
+*Description*: Sets border color of Shape  
+*Parameters*: int r, int g, int b  
+*Returns*: void  
+
+### setFillColor()  
+*Description*: Sets fill color of Shape  
+*Parameters*: int r, int g, int b  
+*Returns*: void  
+
+### display()  
+*Description*: Displays Shape | calls super.display()    
+*Parameters*: None  
+*Returns*: void  
+
+### setRelativeRotate()  
+*Description*: Sets relative rotate  
+*Parameters*: float ro  
 *Returns*: void  
 
 ## Window
@@ -362,13 +474,34 @@ public class Window
 
 ### exportAs()  
 *Description*: Export an image of the DrawSpace  
-*Parameters*: String saveName, String extension | make sure to include the dot in the xtension  
-*Returns*: void
+*Parameters*: String saveName, String extension | make sure to include the dot in the extension  
+*Returns*: void  
 
-# Shapes  
+# Objects  
+
+## Comment  
+class **Comment* extends **TextBox** implements **Serializable**
+
+### Comment()  
+*Description*: A constructor that creates a new Comment  
+*Parameters*: sketch, float x, float y, int[] fillColor, int[] boarderColor, String str, String font, float textSize | Sets values in superclass
+*Returns*: Comment  
+
+### setSource()  
+*Description*: Sets source for Comment  
+*Parameters*: PollyObject source
+*Returns*: void  
+
+### display() 
+*Description*: Displays Comment | calls method in superclass  
+*Parameters*: None  
+*Returns*: void  
+
+## Curve  
+Currently blank
 
 ## Ellipse   
-class **Ellipse** extends **ColorfulObject**  
+class **Ellipse** extends **ColorfulObject** implements **Serializable**
 
 ### Ellipse()  
 *Description*: A constructor that creates a new Ellipse object  
@@ -385,8 +518,50 @@ class **Ellipse** extends **ColorfulObject**
 *Parameters*: sketch, float x, float y, int[] fillColor, int[] borderColor  
 *Returns*: Ellipse  
 
+## FreeForm  
+class **FreeForm** extends **Shape**  
+
+### FreeForm()  
+*Description*: A constructor that creates a new FreeForm object  
+*Parameters*: sketch, float x, float y, ArrayList<PVector> points, float strokeWeight, int[] fillColor, int[] boarderColor   
+*Returns*: FreeForm  
+
+### createShape()  
+*Description*: Creates a FreeForm shape from an ArrayList of PVector points  
+*Parameters*: ArrayList<PVector> points  
+*Returns*: void
+
+## Image  
+class **Image** extends **PollyObject** implements **Serializable**  
+
+### Image()  
+*Description*: A constructor that creates a new Image object  
+*Parameters*: sketch, float x, float y, String filename, String extension  | sets sketch, x, y in superclass  
+*Returns*: Image  
+
+### display()  
+*Description*: Displays image  
+*Parameters*: None  
+*Returns*: Void  
+
+### resize()  
+This function is blank  
+
+## PollyGon  
+class **PollyGon** extends **Shape**  
+
+### PollyGon()  
+*Description*: A constructor to create a new PollyGon object  
+*Parameters*: sketch, float x, float y, ArrayList<PVector> points, float strokeWeight, int[] fillColor, int[] boarderColor
+*Returns*: PollyGon  
+
+### createShape   
+*Description*: Creates a PollyGon from an ArrayList of PVector points  
+*Parameters*: ArrayList<PVector> points  
+*Returns*: void  
+
 ## Rectangle
-class **Rectangle** extends **ColorfulObject**  
+class **Rectangle** extends **Shape** implements **Serializable**  
 
 ### Rectangle()  
 *Description*: A constructor that creates a new Rectangle object  
@@ -403,8 +578,39 @@ class **Rectangle** extends **ColorfulObject**
 *Parameters*: sketch, float x, float y, int[] fillColor, int[] borderColor  
 *Returns*: Rectangle   
 
-## ShapeFactory
-public class *ShapeFactory*  
+## TextBox  
+protected class **TextBox** extends **ColorfulObject** implements **Serializable** 
+
+### TextBox()  
+*Description*: A constructor that creates a new TextBox object  
+*Parameters*: sketch, float x, float y, int[] fillColor, int[] boarderColor, String str, String font, float textSize | sketch, x, y, fillcolor, boarderColor set in superclass  
+*Returns*: TextBox
+
+### display()  
+*Description*: Displays TextBox  
+*Parameters*: none  
+*Returns*: void  
+
+## Triangle  
+This class is blank  
+
+## ObjectFactory
+public class *ObjectFactory*  
+
+### importImage  
+*Description*: Creates an image from a file  
+*Parameters*: float x, float y, String filename, String extension   
+*Returns*: Image  
+
+### createTextBox  
+*Description*: Creates a TextBox  
+*Parameters*: float x, float y, int[] fillColor, int[] boarderColor, String str, String font, float textSize   
+*Returns*: TextBox  
+
+### createComment 
+*Description*: Creates a Comment  
+*Parameters*: float x, float y, int[] fillColor, int[] boarderColor, String str, String font, float textSize   
+*Returns*: TextBox  
 
 ### createShape()   
 *Description*: Creates a shape based on the user-input char. 'e' corresponds to Circle, 'r' corresponds to Rectangle.  
@@ -441,6 +647,17 @@ public class *ShapeFactory*
 *Parameters*: float x, float y, int[] fillColor, int[] borderColor  
 *Returns*: Rectangle   
 
-# shapes  
+### createFreeForm  
+*Description*: Creates a FreeForm object  
+*Parameters*: float x, float y, ArrayList<PVector> points, float strokeWeight,  int[] fillColor, int[] boarderColor  
+*Returns*: FreeForm  
 
-No code for this exists yet: documentation to be added
+### createLine  
+*Description*: Creates a Line 
+*Parameters*: float x, float y, ArrayList<PVector> points, float strokeWeight,  int[] fillColor, int[] boarderColor    
+*Returns*: Line  
+
+### createPollyGon  
+*Description*: Creates a PollyGon  
+*Parameters*: float x, float y, ArrayList<PVector> points, float strokeWeight,  int[] fillColor, int[] boarderColor  
+*Returns*: PollyGon  

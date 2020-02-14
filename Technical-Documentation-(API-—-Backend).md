@@ -242,12 +242,34 @@ public class Window
 *Parameters*: float spacing  
 *Returns*: void  
 
-**TOOLBAR RELATED FUNCTIONALITY**
+### toggleComments()   
+*Description*: Toggles comments from "on" to "off" and "off" to "on"  
+*Parameters*: None
+*Returns*: Void
+
+**OBJECT CREATION RELATED FUNCTIONALITY**  
 
 ### createShape ()  
 *Description*: Creates a shape on the DrawSpace. Returns boolean of if action was successful.  
-*Parameters*: float x, float y, char shape   
+*Parameters*: float x, float y, char shape | Enter 'r' for rectangle and 'e'  for circle/ellipse  
 *Returns*: boolean   
+
+### createTextBox()   
+*Description*: Creates a text box. Returns boolean of if action was successful.    
+*Parameters*: float x, float y, String str, String font, float textSize  
+*Returns*: boolean  
+
+### createComment()   
+*Description*: Creates a comment. They should only be shown or not shown based on the comment toggle status. Returns boolean of if action was successful.  
+*Parameters*: float x, float y, String str, String font, float textSize  
+*Returns*: boolean  
+
+###importImage()   
+*Description*: Imports an image into the DrawSpace. Returns boolean of if action was successful.    
+*Parameters*: float x, float y, String filename, String extension  
+*Returns*: boolean  
+
+**TOOLBAR RELATED FUNCTIONALITY**  
 
 ### selectedPan()
 *Description*: Shifts all selected shapes by an amount  
@@ -259,10 +281,30 @@ public class Window
 *Parameters*: int r (red value), int g (green value), int b (blue value)  
 *Returns*: Void  
 
-### setBorderColor()
+### setBoarderColor()
 *Description*: Sets the color of the border, of new objects to be created 
 *Parameters*: int r (red value), int g (green value), int b (blue value)  
 *Returns*: Void  
+
+### setSelectedFillColor()   
+*Description*: Sets the inner color of selected objects, not including the border    
+*Parameters*: int r (red value), int g (green value), int b (blue value)  
+*Returns*: Void  
+
+### setSelectedBorderColor()
+*Description*: Sets the color of the border, of new objects to be created 
+*Parameters*: int r (red value), int g (green value), int b (blue value)  
+*Returns*: Void  
+
+### getSelectedFillColors()  
+*Description*: Returns an ArrayList of int[] representing fill colors of selected objects  
+*Parameters*: None  
+*Returns*: ArrayList<int[]>  
+
+### getSelectedBoarderColors()  
+*Description*: Returns an ArrayList of int[] representing border colors of selected objects  
+*Parameters*: None  
+*Returns*: ArrayList<int[]>  
 
 ### rotate()   
 *Description*: Rotates a selected shape by a certain number of degrees   
@@ -315,6 +357,13 @@ public class Window
 *Description*: Sets the thickness of shape borders for newly-drawn shapes  
 *Parameters*: int size  
 *Returns*: void   
+
+**SAVE/LOAD/EXPORT RELATED FUNCTIONALITY**  
+
+### exportAs()  
+*Description*: Export an image of the DrawSpace  
+*Parameters*: String saveName, String extension | make sure to include the dot in the xtension  
+*Returns*: void
 
 # Shapes  
 

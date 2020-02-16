@@ -109,6 +109,11 @@ public class Window
 
 **TOOLBAR RELATED FUNCTIONALITY**  
 
+### resizeSelected()  
+*Description*: Resizes objects that are selected by a certain factor  
+*Parameters*: float factor  
+*Returns*: void    
+
 ### group()  
 *Description*: Creates a group from objects that are selected  
 *Parameters*: None  

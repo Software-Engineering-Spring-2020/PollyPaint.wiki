@@ -125,8 +125,13 @@ public class Window
 *Returns*: Void  
 
 ### selectedPan()
-*Description*: Shifts all selected shapes by an amount  
-*Parameters*: float x, float y  
+*Description*: Shifts all selected shapes 
+*Parameters*: float xo, float yo  
+*Returns*: void  
+
+### selectedPan()
+*Description*: Shifts all selected shapes  
+*Parameters*: float mouseX, float mouseY, float pmouseX, float pmouseY
 *Returns*: void  
 
 ### setFillColor()   

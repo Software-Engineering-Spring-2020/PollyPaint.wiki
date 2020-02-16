@@ -7,7 +7,7 @@ Testing the system as a whole
 * Change the color of a pixel on the screen
 * Draw straight lines
 * Visual grid
-* Snapping grid
+* Snapping grid | **Note**: Probably won't be implemented 
 * Fill shapes with colors and gradients
 * Save file
 * Draw curves
@@ -20,12 +20,12 @@ Testing the system as a whole
 * Zoom and pan around canvas
 * Draw text on screen
 * Use a textbox to type text on screen
-* Run spellcheck
+* Run spellcheck | **Note**: May not be implemented
 * Import images (png, jpg, svg, pdf)
 * Move and rescale images
 * Add annotations
 * Turn annotations on or off
-* Print drawings | **Note:** Will not be implemented
+* Print drawings | **Note:** Will not be implemented, or may be implemented after exporting file to png  
 * Verify there are only buttons / no drop-downs
 * Works on a Mac computer
 * Works on a Windows computer
@@ -44,5 +44,3 @@ Testing the system as a whole
 * Try to fill a free-drawn shape that isn't closed
 * Layer objects on top of each other and try to manipulate them
 * See how spellcheck responds to a different language
-
-# Extreme edge cases

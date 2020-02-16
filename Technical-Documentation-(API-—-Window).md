@@ -1,5 +1,11 @@
 This is the main class that interfaces with the front end.
 
+The only class accessible from the frontend is Window. All needed DrawSpace functionality is in this class. Other classes are protected and only accessible within the backend package.
+
+Note that the x and y positions in the backend are different from the frontend. The backend uses relational fractions, and the frontend uses coordinates. See "translateCoordinates()" in the DrawSpace class for information on how positions are translated from the frontend to backend.
+
+xo, yo, and basically any letter +o is represents translation or distance of change. Oftentimes, a function needing to be passed xo will require this.mousex-this.pmousex
+
 ## Window
 public class Window
 

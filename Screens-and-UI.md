@@ -1,8 +1,8 @@
 > It is strongly recommended to read the [Glossary](./Glossary) or have it handy before reading this document.
 
-## Home
 
-![Home](C:\Users\isaac\Documents\Git\notebook\school\spring-2020\software-engineering\PollyPaint.wiki\Home.PNG)
+
+![Home](https://raw.githubusercontent.com/Software-Engineering-Spring-2020/PollyPaint/gh-pages/Functional%20Specification/Mockups/Home.PNG)
 
 This is the primary page of the Polly Paint application, and it appears when you first open the application. 
 
@@ -62,12 +62,12 @@ To the right of the draw space is the object settings menu, which contains an as
 
 ## Home with Grid
 
-![](C:\Users\isaac\Documents\Git\notebook\school\spring-2020\software-engineering\PollyPaint.wiki\Home with Grid.PNG)
+![](https://raw.githubusercontent.com/Software-Engineering-Spring-2020/PollyPaint/gh-pages/Functional%20Specification/Mockups/Home with Grid.PNG)
 
 ## Home with Single Object Selected
 
-![Home with Single Object Selected](C:\Users\isaac\Documents\Git\notebook\school\spring-2020\software-engineering\PollyPaint.wiki\Home with Single Object Selected.PNG)
+![Home with Single Object Selected](https://raw.githubusercontent.com/Software-Engineering-Spring-2020/PollyPaint/gh-pages/Functional%20Specification/Mockups/Home with Single Object Selected.PNG)
 
 ## Home with Multiple Objects or Group Selected
 
-![Home with Multiple Objects Selected](C:\Users\isaac\Documents\Git\notebook\school\spring-2020\software-engineering\PollyPaint.wiki\Home with Multiple Objects or Group Selected.PNG)
+![Home with Multiple Objects Selected](https://raw.githubusercontent.com/Software-Engineering-Spring-2020/PollyPaint/gh-pages/Functional%20Specification/Mockups/Home with Multiple Objects or Group Selected.PNG)

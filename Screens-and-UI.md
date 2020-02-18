@@ -62,12 +62,12 @@ To the right of the draw space is the object settings menu, which contains an as
 
 ## Home with Grid
 
-![](https://raw.githubusercontent.com/Software-Engineering-Spring-2020/PollyPaint/gh-pages/Functional%20Specification/Mockups/Home with Grid.PNG)
+![](https://raw.githubusercontent.com/Software-Engineering-Spring-2020/PollyPaint/gh-pages/Functional%20Specification/Mockups/Home%20with%20Grid.PNG)
 
 ## Home with Single Object Selected
 
-![Home with Single Object Selected](https://raw.githubusercontent.com/Software-Engineering-Spring-2020/PollyPaint/gh-pages/Functional%20Specification/Mockups/Home with Single Object Selected.PNG)
+![Home with Single Object Selected](https://raw.githubusercontent.com/Software-Engineering-Spring-2020/PollyPaint/gh-pages/Functional%20Specification/Mockups/Home%20with%20Single%20Object%20Selected.PNG)
 
 ## Home with Multiple Objects or Group Selected
 
-![Home with Multiple Objects Selected](https://raw.githubusercontent.com/Software-Engineering-Spring-2020/PollyPaint/gh-pages/Functional%20Specification/Mockups/Home with Multiple Objects or Group Selected.PNG)
+![Home with Multiple Objects Selected](https://raw.githubusercontent.com/Software-Engineering-Spring-2020/PollyPaint/gh-pages/Functional%20Specification/Mockups/Home%20with%20Multiple%20Objects%20or%20Group%20Selected.PNG)

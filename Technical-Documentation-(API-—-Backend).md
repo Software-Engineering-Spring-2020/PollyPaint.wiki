@@ -1,7 +1,7 @@
 # Backend
 # Main backend files
 
-The only class accessible from the frontend is Window. All needed DrawSpace functionality is in this class. Other classes are protected and only accessible within the backend package.
+The only class accessible from the frontend is Window. All needed DrawSpace functionality is in this class. Other classes are protected and only accessible within the backend package. (The API for DrawSpace is in a separate page, so that it can be easily accessed).  
 
 Note that the x and y positions in the backend are different from the frontend. The backend uses relational fractions, and the frontend uses coordinates. See "translateCoordinates()" in the DrawSpace class for information on how positions are translated from the frontend to backend.
 
@@ -12,12 +12,17 @@ protected abstract class **ColorfulObject** extends **PollyObject** implements *
 
 An PollyObject that has border and/or fill color
 
-### ColorfulObject()
+### ColorfulObject()  
 *Description*: A constructor that creates a new ColorfulObject  
 *Parameters*: sketch, float x (x position), float y (y position), int[] fillColor, int[] boarderColor | Sets the sketch, x position, and y position in Superclass  
 *Returns*: A ColorfulObject   
 
-### setBoarderColor()
+### init()  
+*Description*: Initiates the Processing Sketch  
+*Parameters*: PApplet sketch  
+*Returns*: void  
+
+### setBoarderColor()  
 *Description*: Sets the color of the object's border  
 *Parameters*: int r (red value), int g (green value), int b (blue value)  
 *Returns*: void  
@@ -37,6 +42,9 @@ An PollyObject that has border and/or fill color
 *Parameters*: None  
 *Returns*: int[]  
 
+### display()  
+*Description*: Displays ColorfulObjects. | Calls display in the superclass, then calls methods for the fill, stroke, and strokeweight  
+
 ## DrawSpace
 protected class **DrawSpace** extends **ColorfulObject**  
 
@@ -47,6 +55,11 @@ The DrawSpace represents the section of the canvas that the user draws on. It al
 *Parameters*: sketch, float x, float y, float w, float h  
 *Returns*: A DrawSpace object  
 
+### init()  
+*Description*: Initiates the Processing Sketch  
+*Parameters*: PApplet sketch  
+*Returns*: void  
+
 ## getAllObjects()  
 *Description*: Gets a list of all objects in the DrawSpace.  
 *Parameters*: None  
@@ -54,7 +67,7 @@ The DrawSpace represents the section of the canvas that the user draws on. It al
 
 ### getObjectAt()
 *Description*: Returns the object at the same location as the mouse.   
-*Parameters*: float mouseX (mouse x position), float mouseY (mouse y position)  
+*Parameters*: float mouseX, float mouseY, float zoom    
 *Returns*: Void  
 
 ### withinScope()  
@@ -127,12 +140,6 @@ The DrawSpace represents the section of the canvas that the user draws on. It al
 *Parameters*: int i  
 *Returns*: PollyObject  
 
-### getDimensions()  
-*Description*: Returns four corners of the bounding box  
-*Parameters*: None  
-*Returns*: float[] | The first element is the pixelWidth, the second is the pixelHeight  
-**Note: Has not been written yet / has purpose right now**
-
 ### displayGrid()   
 *Description*: Displays grid over the DrawSpace  
 *Parameters*: float spacing  
@@ -146,8 +153,15 @@ protected class **group** extends **PollyObject** implements **Serializable**
 *Parameters*:  sketch, float x (x position), float y (y position) | Sets the x and y positions in Superclass 
 *Returns*: A Group object  
 
-### display()
-Currently blank function  
+### showBoundingBox()
+*Description*: Shows bounding box for objects in the group.  
+*Parameters*: none  
+*Returns*: void  
+
+### withinScope  
+*Description*: Determines if objects in the group are within the scope of the DrawSpace  
+*Parameters*: float x, float y  
+*Returns*: void
 
 ### pan()  
 *Description*: Pans all the objects in the group  
@@ -155,7 +169,14 @@ Currently blank function
 *Returns*: void  
 
 ## resize()  
-Currently blank function  
+*Description*: Resizes all the objects in the group  
+*Parameters*: float factor  
+*Returns*: void  
+
+### setRelativeRotate()  
+*Description*: Sets relative rotate for objects in the group  
+*Parameters*: None  
+*Returns*: void  
 
 ## NonShape  
 public abstract class **NonShape** extends **ColorfulObject**  
@@ -201,7 +222,7 @@ public abstract class **NonShape** extends **ColorfulObject**
 *Returns*: void 
 
 ## PollyObject  
-protected abstract class **PollyObject** extends **PShape**    
+protected abstract class **PollyObject** implements **Serializable**    
 
 A PollyObject applies to most objects in PollyPaint that can be displayed, such as shapes, lines, and the DrawSpace  
 
@@ -209,6 +230,11 @@ A PollyObject applies to most objects in PollyPaint that can be displayed, such 
 *Description*: A constructor that creates a new PollyObject object  
 *Parameters*: sketch, float x (x position), float y (y position)  
 *Returns*: A PollyObject object  
+
+### init()  
+*Description*: Initiates the Processing Sketch  
+*Parameters*: PApplet sketch  
+*Returns*: void  
 
 ### getPosition  
 *Description*: Returns x and y coordinates of the PollyObject, in that order  
@@ -220,32 +246,40 @@ A PollyObject applies to most objects in PollyPaint that can be displayed, such 
 *Parameters*: float x (x position), float y (y position)  
 *Returns*: void  
 
+
+### setRotate()
+*Description*: Sets how many degrees to increase or decrease PollyObject's rotate | You might enter 90 in this function. Then rotate will increase by 90 % 360       
+*Parameters*: float r  
+*Returns*: void  
+
 ### setRelativeRotate()
-*Description*: Increases PollyObject's rotates by a certain number of degrees     
-*Parameters*: float r (degrees to add to rotation)  
+*Description*: Increases/decreases PollyObject's rotate. Subtract r from previous rotate, and use this value to increase or decrease the rotation of the shape.  
+*Parameters*: float r    
 *Returns*: void  
 
 ### getDimensions()   
-This function is blank
+*Description*: Returns x position, y position, pixelWidth, and pixelHeight of PollyObject  
+*Parameters*: none  
+*Returns: float[]  
 
 ### withinScope()   
-*Description*: Checks to see if coordinates are within bounding box of the object   
+*Description*: Checks to see if coordinates are within bounding box of PollyObject     
 *Parameters*: float x, float y  
-*Returns*: boolean
+*Returns*: boolean  
 
-### display()   
-*Description*: Displays a PollyObject on the DrawSpace
-*Parameters*: none
-*Returns*: void   
+### showBoundingBox()  
+*Description*: Shows the bounding box of PollyObject  
+*Parameters*: none  
+*Returns*: void  
 
 ### getBoundingBoxPoints()  
-*Description*: Generates four bounding box points around PollyObject, using width and height. Points are not rotated if the PollyObject is rotated.    
-*Parameters*: none
+*Description*: Generates four bounding box points around PollyObject. It uses the PollyObject's width and height, as well as the centerpoint, which has to be passed in. Points are not rotated if the PollyObject is rotated.    
+*Parameters*: float xcenter, float ycenter
 *Returns*: PVector[] | Array is four points long  
 
 ### getRotatedBoundingBoxPoints()  
-*Description*: Generates four bounding box points around PollyObject, using width and height. Corresponds with a rotated PollyObject.    
-*Parameters*: none
+*Description*: Generates four bounding box points around PollyObject. It uses the PollyObject's width and height, as well as the centerpoint, which has to be passed in. Corresponds with a rotated PollyObject.    
+*Parameters*: float xcenter, float ycenter  
 *Returns*: PVector[] | Array is four points long  
 
 ### rotateAbout()  
@@ -254,7 +288,9 @@ This function is blank
 *Returns*: Pvector  
 
 ### display()  
-Function is empty
+*Description*: displays PollyObject, adjusting for location, rotation, and scaling    
+*Parameters*: None  
+*Returns*: void  
 
 ### pan()  
 *Description*: Changes PollyObject's position by an x and y value   

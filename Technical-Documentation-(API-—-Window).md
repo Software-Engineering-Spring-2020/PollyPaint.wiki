@@ -24,6 +24,11 @@ public class Window
 *Parameters*: float x, float y  
 *Returns*: float[]    
 
+### newToolSelection()  
+*Description*: Clears PollyGon points, curve points, and freeform points when the user clicks on a new tool.  
+*Paramenters*: None  
+*Returns*: Void  
+
 ***DRAWSPACE RELATED FUNCTIONALITY***
 
 ### createDrawSpace()  
@@ -39,12 +44,12 @@ public class Window
 ### withinCanvas()  
 *Description*: Determines if an x and y position is within the DrawSpace   
 *Parameters*: float x, float y   
-*Returns*: Boolean  
+*Returns*: boolean  
 
 ### canvasPan()  
 *Description*: Pans the DrawSpace 
 *Parameters*: float xo, float yo  
-*Returns*: Void  
+*Returns*: void  
 
 ### reCenter()
 *Description*: Re-centers the DrawSpace to its initial position  
@@ -64,7 +69,7 @@ public class Window
 ### toggleComments()   
 *Description*: Toggles comments from "on" to "off" and "off" to "on"  
 *Parameters*: None
-*Returns*: Void
+*Returns*: void
 
 **OBJECT CREATION RELATED FUNCTIONALITY**  
 
@@ -80,8 +85,9 @@ public class Window
 
 ### createEllipse()  
 *Description*: Creates an Ellipse object. Returns boolean of if action was successful.    
-*Parameters*: float x, float y | Defaults to 100 and 50 EDIT    
+*Parameters*: float x, float y | Defaults to 20 and 20 with and height   
 *Returns*: boolean  
+**Note: Commented out**
 
 ### createRect()  
 *Description*: Creates a Rectangle object. Returns boolean of if action was successful.  
@@ -120,6 +126,11 @@ public class Window
 *Parameters*: float factor  
 *Returns*: void    
 
+##toggleGroup()  
+*Description*: Toggles whether selected objects are or aren't in a group  
+*Paramters*: None  
+*Returns*: Void  
+
 ### group()  
 *Description*: Creates a group from objects that are selected  
 *Parameters*: None  
@@ -130,14 +141,9 @@ public class Window
 *Parameters*: None  
 *Returns*: Void  
 
-### selectedPan()
-*Description*: Shifts all selected shapes 
-*Parameters*: float xo, float yo  
-*Returns*: void  
-
-### selectedPan()
-*Description*: Shifts all selected shapes  
-*Parameters*: float mouseX, float mouseY, float pmouseX, float pmouseY
+### pan()
+*Description*: Shifts all selected objects. Can also be used for the DrawSpace     
+*Parameters*: float mouseX, float mouseY, float pmouseX, float pmouseY  
 *Returns*: void  
 
 ### setFillColor()   
@@ -149,7 +155,6 @@ public class Window
 *Description*: Sets the color of the border, of new objects to be created 
 *Parameters*: int r (red value), int g (green value), int b (blue value)  
 *Returns*: Void  
-
 
 ### setSelectedFillColor()   
 *Description*: Sets the inner color of selected objects, not including the border    
@@ -186,15 +191,32 @@ public class Window
 *Parameters*: float x, float y  
 *Returns*: Void   
 
+### select()  
+*Description*: Used instead of single- or multi- select. It selects objects that are clicked. If the canvas is clicked, it de-selects objects.  
+*Parameters*: float x, float y  
+*Returns*: void  
+
+### delete()  
+*Description*: Deletes objects selected. Returns boolean of if action was successful.
+*Parameters*: None  
+*Returns*: boolean  
+
 ### deleteSelected()  
 *Description*: Deletes objects selected. Returns boolean of if action was successful.
 *Parameters*: None  
 *Returns*: boolean  
+**Note:** Exact copy of delete() function  
 
 ### duplicateSelected()  
 *Description*: Duplicates objects that are selected.  
 *Parameters*: None  
 *Returns*: void  
+
+### duplicate()  
+*Description*: Duplicates objects that are selected.  
+*Parameters*: None  
+*Returns*: void  
+**Note:** Exact copy of duplicateSelected() function  
 
 ### deleteLast()  
 *Description*: Deletes the last object created  
@@ -214,6 +236,11 @@ public class Window
 ### copy()
 *Description*: Copies a shape that is selected. Returns boolean of if action was successful.  
 *Parameters*: None  
+*Returns*: boolean  
+
+### cut()  
+*Description*: Copies a shape that is successful and then deletes it. Returns boolean of if action was successful.  
+*Parmeters*: None  
 *Returns*: boolean  
 
 ### paste()  
@@ -236,6 +263,11 @@ public class Window
 ### createPollyGon()  
 *Description*: Creates a PollyGon object based on points the user clicks on the canvas.  
 *Parameters*: float pmousex, float pmousey, int numberVertex  
+*Returns*: void  
+
+### createCurve()  
+*Description*: Creates a curve out of points the user clicks. A curve has four total points.  
+*Parameters*: float pmousex, float pmousey  
 *Returns*: void  
 
 ### createLine()  
@@ -264,8 +296,3 @@ public class Window
 *Description*: Opens a file containing a DrawSpace()  
 *Parameters*: String filename  
 *Returns*: void | Throws IOException, ClassNotFoundException  
-
-### test()  
-*Description*: Used to test importing an image  
-*Parameters*: none  
-*Returns*: void  

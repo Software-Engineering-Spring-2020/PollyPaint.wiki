@@ -1,7 +1,7 @@
 # Backend
 # Main backend files
 
-The only class accessible from the frontend is Window. All needed DrawSpace functionality is in this class. Other classes are protected and only accessible within the backend package. (The API for DrawSpace is in a separate page, so that it can be easily accessed).  
+The only class accessible from the frontend is Window. All needed DrawSpace functionality is in this class. Other classes are protected and only accessible within the backend package. (The API for Window is in a separate page, so that it can be easily accessed).  
 
 Note that the x and y positions in the backend are different from the frontend. The backend uses relational fractions, and the frontend uses coordinates. See "translateCoordinates()" in the DrawSpace class for information on how positions are translated from the frontend to backend.
 

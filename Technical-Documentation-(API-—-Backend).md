@@ -246,7 +246,6 @@ A PollyObject applies to most objects in PollyPaint that can be displayed, such 
 *Parameters*: float x (x position), float y (y position)  
 *Returns*: void  
 
-
 ### setRotate()
 *Description*: Sets how many degrees to increase or decrease PollyObject's rotate | You might enter 90 in this function. Then rotate will increase by 90 % 360       
 *Parameters*: float r  
@@ -310,6 +309,11 @@ public abstract class **Shape** extends **ColorfulObject** implements **Serializ
 *Parameters*: sketch, float x, float y, float strokeWeight, int[] fillColor, int[] boardercolor  
 *Returns*: Shape  
 
+### init()  
+*Description*: Initiates the Processing Sketch  
+*Parameters*: PApplet sketch  
+*Returns*: void  
+
 ### setSettings()  
 *Description*: Sets the settings of Shape  
 *Parameters*: None  
@@ -327,18 +331,31 @@ public abstract class **Shape** extends **ColorfulObject** implements **Serializ
 
 ### setFillColor()  
 *Description*: Sets fill color of Shape  
-*Parameters*: int r, int g, int b  
-*Returns*: void  
-
-### display()  
-*Description*: Displays Shape | calls super.display()    
-*Parameters*: None  
+*Parameters*: int r, int g, int b, int a    
 *Returns*: void  
 
 ### setRelativeRotate()  
-*Description*: Sets relative rotate  
+*Description*: Sets relative rotate | calls superclass    
 *Parameters*: float ro  
 *Returns*: void  
+
+## SerialManager  
+public class **SerialManager**  
+
+### deepClonePollyObject() 
+*Description*: Returns a deep clone of the provided PollyObject | throws IOException, ClassNotFoundException    
+*Parameters*: PApplet sketch, PollyObject obj 
+*Returns*: PollyObject  
+
+### saveDrawSpace()  
+*Description*: Saves the draw space to a file that can be opened and restored later | throws IOException    
+*Parameters*: DrawSpace ds, String filename
+*Returns*: void  
+
+### openDrawSpace  
+*Description*: Returns a draw space opened from file that can be made the current draw space | throws IOException, ClassNotFoundException     
+*Parameters*: PApplet sketch, String filename  
+*Returns*: DrawSpace  
 
 # Objects  
 
@@ -361,7 +378,27 @@ class **Comment* extends **TextBox** implements **Serializable**
 *Returns*: void  
 
 ## Curve  
-Currently blank
+class **Curve** extends **ColorfulObject** implements **Serializable**
+
+### Curve()  
+*Description*: A constructor that creates a new Curve object  
+*Parameters*: PApplet sketch, float x, float y, ArrayList<float[]> points, float strokeWeight, int[] fillColor, int[] boarderColor | Sketch, x, y, strokeWeight, fillColor, and borderColor are set in Superclass  
+*Returns*: Curve   
+
+### init()  
+*Description*: Initiates the Processing Sketch  
+*Parameters*: PApplet sketch  
+*Returns*: void  
+
+### setSettings()  
+*Description*: Set the points of the curve  
+*Parameters*: ArrayList<float[]> points
+*Returns*: void  
+
+### display()  
+*Description*: Displays Curve  
+*Parameters*: none  
+*Returns*: void  
 
 ## Ellipse   
 class **Ellipse** extends **ColorfulObject** implements **Serializable**
@@ -381,18 +418,43 @@ class **Ellipse** extends **ColorfulObject** implements **Serializable**
 *Parameters*: sketch, float x, float y, int[] fillColor, int[] borderColor  
 *Returns*: Ellipse  
 
+### init()  
+*Description*: Initiates the Processing Sketch  
+*Parameters*: PApplet sketch  
+*Returns*: void  
+
+### display()  
+*Description*: Displays Ellipse    
+*Parameters*: None  
+*Returns*: void  
+
 ## FreeForm  
-class **FreeForm** extends **Shape**  
+class **FreeForm** extends **Shape** implements **Serializable**    
 
 ### FreeForm()  
 *Description*: A constructor that creates a new FreeForm object  
-*Parameters*: sketch, float x, float y, ArrayList<PVector> points, float strokeWeight, int[] fillColor, int[] boarderColor   
+*Parameters*: sketch, float x, float y, ArrayList<float[]> points, float strokeWeight, int[] fillColor, int[] boarderColor   
 *Returns*: FreeForm  
 
+### init()  
+*Description*: Initiates the Processing Sketch  
+*Parameters*: PApplet sketch  
+*Returns*: void  
+
 ### createShape()  
-*Description*: Creates a FreeForm shape from an ArrayList of PVector points  
-*Parameters*: ArrayList<PVector> points  
-*Returns*: void
+*Description*: Creates a FreeForm shape from an ArrayList of point arrays    
+*Parameters*: ArrayList<float[]> points  
+*Returns*: void  
+
+### withinScope()    
+*Description*: Determines if a position is within scope of the FreeForm shape  
+*Parameters*: float x, float y  
+*Returns: boolean  
+
+### display()  
+*Description*: Displays FreeForm shape | calls superclass  
+*Parameters*: None  
+*Returns*: void  
 
 ## Image  
 class **Image** extends **PollyObject** implements **Serializable**  
@@ -402,25 +464,65 @@ class **Image** extends **PollyObject** implements **Serializable**
 *Parameters*: sketch, float x, float y, String filename, String extension  | sets sketch, x, y in superclass  
 *Returns*: Image  
 
+### init()  
+*Description*: Initiates the Processing Sketch  
+*Parameters*: PApplet sketch  
+*Returns*: void  
+
 ### display()  
 *Description*: Displays image  
 *Parameters*: None  
 *Returns*: Void  
 
 ### resize()  
-This function is blank  
+*Description* Resize image by a certain factor | calls superclass  
+*Parameters*: float factor  
+*Returns*: void    
+
+## NonCurve  
+class **NonCurve** extends **Shape** 
+
+### NonCurve()  
+*Description*: A constructor to create a new NoNCurve object  
+*Parameters*: PApplet sketch, float x, float y, ArrayList<float[]> points, float strokeWeight, int[] fillColor, int[] boarderColor | sketch, x, y, strokeWeight, fillColor, boarderColor are set in superclass  
+*Returns*: NonCurve  
+
+### init()  
+*Description*: Initiates the Processing Sketch  
+*Parameters*: PApplet sketch  
+*Returns*: void  
+
+### setSettings()  
+*Description*: Set fill color, border color, and stroke weight  
+*Parameters*: None  
+*Returns*: void  
+
+### createShape()  
+*Description*: Creates a shape from an ArrayList of float[] points  
+*Parameters*: ArrayList<float[]> points  
+*Returns*: void  
 
 ## PollyGon  
-class **PollyGon** extends **Shape**  
+class **PollyGon** extends **Shape** implements **Serializable**  
 
 ### PollyGon()  
 *Description*: A constructor to create a new PollyGon object  
-*Parameters*: sketch, float x, float y, ArrayList<PVector> points, float strokeWeight, int[] fillColor, int[] boarderColor
+*Parameters*: sketch, float x, float y, ArrayList<float[]> points, float strokeWeight, int[] fillColor, int[] boarderColor
 *Returns*: PollyGon  
 
-### createShape   
-*Description*: Creates a PollyGon from an ArrayList of PVector points  
-*Parameters*: ArrayList<PVector> points  
+### init()  
+*Description*: Initiates the Processing Sketch  
+*Parameters*: PApplet sketch  
+*Returns*: void  
+
+### createShape()   
+*Description*: Creates a PollyGon from an ArrayList of float[] points passed to constructor    
+*Parameters*: None    
+*Returns*: void  
+
+## display()  
+*Description*: Displays PollyGon | calls superclass and then translates    
+*Parameters*: None 
 *Returns*: void  
 
 ## Rectangle
@@ -441,21 +543,28 @@ class **Rectangle** extends **Shape** implements **Serializable**
 *Parameters*: sketch, float x, float y, int[] fillColor, int[] borderColor  
 *Returns*: Rectangle   
 
+### init()  
+*Description*: Initiates the Processing Sketch  
+*Parameters*: PApplet sketch  
+*Returns*: void  
+
 ## TextBox  
 protected class **TextBox** extends **ColorfulObject** implements **Serializable** 
 
 ### TextBox()  
 *Description*: A constructor that creates a new TextBox object  
 *Parameters*: sketch, float x, float y, int[] fillColor, int[] boarderColor, String str, String font, float textSize | sketch, x, y, fillcolor, boarderColor set in superclass  
-*Returns*: TextBox
+*Returns*: TextBox  
 
-### display()  
-*Description*: Displays TextBox  
-*Parameters*: none  
+### init()  
+*Description*: Initiates the Processing Sketch  
+*Parameters*: PApplet sketch  
 *Returns*: void  
 
-## Triangle  
-This class is blank  
+### display()  
+*Description*: Displays TextBox | calls superclass and then translates    
+*Parameters*: none  
+*Returns*: void  
 
 ## ObjectFactory
 public class *ObjectFactory*  
@@ -482,45 +591,50 @@ public class *ObjectFactory*
 
 ### createEllipse()  
 *Description*: Creates an Ellipse object  
-*Parameters*: float x, float y, float d, int[] fillColor, int[] borderColor  
+*Parameters*: float x, float y, float w, float h, float strokeWeight, int[] fillColor, int[] boarderColor  
 *Returns*: Ellipse  
 
-### createCircle()  
-*Description*: Creates a circle, which is an Ellipse object  
-*Parameters*: float x, float y, float d, int[] fillColor, int[] borderColor  
+### createEllipse()  
+*Description*: Creates an Ellipse object  
+*Parameters*: float x, float y, float d,  float strokeWeight, int[] fillColor, int[] boarderColor    
 *Returns*: Ellipse  
 
-### createCircle()  
-*Description*: Creates a circle, which is an Ellipse object  
-*Parameters*: float x, float y, int[] fillColor, int[] borderColor  
+### createEllipse()  
+*Description*: Creates an Ellipse object  
+*Parameters*: float x, float y,  float strokeWeight, int[] fillColor, int[] boarderColor  
 *Returns*: Ellipse  
 
 ### createRect()    
 *Description*: Creates a Rectangle object  
-*Parameters*: float x, float y, float w, float h, int[] fillColor, int[] borderColor  
-*Returns*: Rectangle    
-
-### createSquare()    
-*Description*: Creates a square, which is a Rectangle object  
-*Parameters*: float x, float y, float d, int[] fillColor, int[] borderColor  
+*Parameters*: (float x, float y, float w, float h, float strokeWeight,  int[] fillColor, int[] boarderColor    
 *Returns*: Rectangle    
 
 ### createRect()    
 *Description*: Creates a Rectangle object  
-*Parameters*: float x, float y, int[] fillColor, int[] borderColor  
+*Parameters*: float x, float y, float d, float strokeWeight,  int[] fillColor, int[] boarderColor    
 *Returns*: Rectangle   
 
-### createFreeForm  
+### createRect()    
+*Description*: Creates a Rectangle object  
+*Parameters*: float x, float y, float strokeWeight, int[] fillColor, int[] boarderColor    
+*Returns*: Rectangle  
+
+### createFreeForm()  
 *Description*: Creates a FreeForm object  
-*Parameters*: float x, float y, ArrayList<PVector> points, float strokeWeight,  int[] fillColor, int[] boarderColor  
+*Parameters*: float x, float y, ArrayList<float[]> points, float strokeWeight,  int[] fillColor, int[] boarderColor  
 *Returns*: FreeForm  
 
-### createLine  
+### createLine()  
 *Description*: Creates a Line 
-*Parameters*: float x, float y, ArrayList<PVector> points, float strokeWeight,  int[] fillColor, int[] boarderColor    
+*Parameters*: float x, float y, ArrayList<float[]> points, float strokeWeight,  int[] fillColor, int[] boarderColor    
 *Returns*: Line  
 
-### createPollyGon  
+### createPollyGon()  
 *Description*: Creates a PollyGon  
-*Parameters*: float x, float y, ArrayList<PVector> points, float strokeWeight,  int[] fillColor, int[] boarderColor  
+*Parameters*: float x, float y, ArrayList<float[] points points, float strokeWeight,  int[] fillColor, int[] boarderColor  
 *Returns*: PollyGon  
+
+### createCurve()  
+*Description*: Creates a Curve  
+*Parameters*: ArrayList<float[]> points, float strokeWeight, int[] fillColor, int[] boarderColor
+*Returns*: Curve  
